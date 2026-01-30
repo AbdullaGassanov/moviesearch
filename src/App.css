@@ -1,6 +1,5 @@
 #root {
 	margin: 0 auto;
-	padding: 2rem;
 	text-align: center;
 }
 
@@ -8,6 +7,7 @@
 	background-color: #6741d9;
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
 	padding: 0.4rem 2rem;
 	margin: 2rem;
 	border-radius: 10px;
@@ -17,14 +17,181 @@
 
 .nav__logo {
 	display: flex;
+	justify-content: center;
 	align-items: center;
 	gap: 1rem;
 	font-size: 1.5rem;
 	font-weight: 600;
 }
 
+.nav__input {
+	padding: 1rem !important;
+	font-size: 1.2rem;
+	width: 300px;
+	min-width: 150px;
+	border-radius: 5px;
+	border: none;
+	outline: none;
+	background-color: #7950f2;
+	color: white;
+}
+
+.nav__input::placeholder {
+	color: rgb(173, 173, 173);
+}
+
 .nav__logo-img {
 	width: 50px;
 	height: 50px;
 	background-color: transparent;
+}
+
+.content {
+	width: 60%;
+	display: flex;
+	gap: 2rem;
+	justify-content: center;
+
+	margin: auto;
+}
+
+.box {
+	background-color: #2b3035;
+	min-width: 50%;
+	overflow: auto;
+	min-height: 80vh;
+	border-radius: 5px;
+}
+
+.box__header {
+	position: relative;
+	width: 100%;
+	display: flex;
+	justify-content: right;
+}
+
+.box__toggle {
+	color: white;
+	background-color: rgb(66, 66, 66);
+	width: 30px;
+	height: 30px;
+	border-radius: 50%; /* 50% всегда делает идеальный круг */
+	padding: 0.3rem; /* Убираем padding, который ломает круг */
+	margin: 0.5rem;
+	font-size: 1.2rem;
+	font-weight: 700;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: none;
+	cursor: pointer;
+}
+
+.movie-list {
+	list-style: none;
+}
+
+.movie-Item {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	margin: 1rem;
+}
+
+.movie-Item img {
+	height: 100px;
+	width: 70px;
+}
+
+.movie-description * {
+	margin-bottom: 2rem;
+	display: flex;
+}
+
+.watched-summary {
+	background-color: #343a40;
+	height: max-content;
+	padding: 2rem;
+}
+
+.watched-summary h1 {
+	text-transform: uppercase;
+	text-align: left;
+	font-size: 1rem;
+	margin-bottom: 2rem;
+}
+
+.watched-info {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.btn-delete {
+	color: rgb(0, 0, 0);
+	background-color: rgb(190, 69, 69);
+	width: 30px;
+	height: 30px;
+	border-radius: 50%; /* 50% всегда делает идеальный круг */
+	padding: 0.3rem; /* Убираем padding, который ломает круг */
+	margin: 0.5rem;
+	font-size: 1rem;
+	font-weight: 700;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: none;
+	cursor: pointer;
+}
+
+.watched-list {
+	list-style: none;
+}
+
+.watched-item {
+	display: grid;
+	grid-template-areas:
+		'avatar . title title title title'
+		'avatar . subs subs subs subs';
+	grid-template-columns: 12% 1% 1fr;
+	grid-template-rows: auto auto;
+	justify-content: space-between;
+	gap: 1rem;
+	align-items: center;
+}
+
+.watched-item img {
+	height: 100px;
+	width: 70px;
+}
+
+.movie-avatar {
+	grid-area: avatar;
+}
+
+.movie-description {
+	grid-area: title;
+}
+
+.movie-rating {
+	grid-area: rating;
+}
+
+.movie-start {
+	grid-area: star;
+}
+
+.movie-duration {
+	grid-area: duration;
+}
+
+.movie-duration {
+	grid-area: delete;
+}
+
+.subs {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	grid-area: subs;
 }
