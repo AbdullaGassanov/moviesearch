@@ -13,22 +13,21 @@ const SearchInput = () => {
 	);
 };
 
-const FoundElements = () => {
+const FoundElements = ({ result }: { result: number }) => {
 	return (
 		<div>
-			<span>Found X results</span>
+			<span>Found {result} results</span>
 		</div>
 	);
 };
 
-const NavBar = () => {
+const NavBar = ({ numResult }: { numResult: number }) => {
 	return (
 		<nav className='nav'>
 			<Logo />
 			<SearchInput />
-			<FoundElements />
+			<FoundElements result={numResult} />
 		</nav>
-        
 	);
 };
 

@@ -1,22 +1,9 @@
 import { useState } from 'react';
-
+import type { Movie, WatchedMovie } from '../types.ts';
 /* interface ChildProps {
 	status: boolean;
 	onChangeShow: Dispatch<SetStateAction<boolean>>;
 } */
-
-type Movie = {
-	imdbID: string;
-	Title: string;
-	Year: string;
-	Poster: string;
-};
-
-interface WatchedMovie extends Movie {
-	runtime: number;
-	imdbRating: number;
-	userRating: number;
-}
 
 interface BoxProps {
 	children: React.ReactNode;
@@ -38,7 +25,7 @@ const Box = ({ children }: BoxProps) => {
 					className='box__toggle'
 					onClick={handleShow}
 				>
-					{isShow ? '+' : '-'}
+					{isShow ? '-' : '+'}
 				</button>
 			</div>
 

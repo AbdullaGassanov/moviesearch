@@ -1,18 +1,7 @@
 import Content from './Content';
 import NavBar from './NavBar';
-
-type Movie = {
-	imdbID: string;
-	Title: string;
-	Year: string;
-	Poster: string;
-};
-
-interface WatchedMovie extends Movie {
-	runtime: number;
-	imdbRating: number;
-	userRating: number;
-}
+import type { Movie, WatchedMovie } from '../types.ts';
+import { useState } from 'react';
 
 const tempMovieData: Movie[] = [
 	{
@@ -61,14 +50,16 @@ const tempWatchedData: WatchedMovie[] = [
 	},
 ];
 
+
+
 const MovieApp = () => {
+	const [movies, setMovies] = useState<Movie[]>(tempMovieData);
+	const [watched, setWatched] = useState<WatchedMovie[]>(tempWatchedData);
+
 	return (
 		<div className='main'>
-			<NavBar />
-			<Content
-				tempMovieData={tempMovieData}
-				tempWatchedData={tempWatchedData}
-			/>
+			<NavBar numResult={movies.length} />
+			<Content tempMovieData={movies} tempWatchedData={watched} />
 		</div>
 	);
 };
