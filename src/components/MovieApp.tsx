@@ -1,7 +1,7 @@
 import Content from './Content';
 import NavBar from './NavBar';
 import type { Movie, WatchedMovie } from '../types.ts';
-import { useState } from 'react';
+import { useState, React, useEffect } from 'react';
 
 const tempMovieData: Movie[] = [
 	{
@@ -50,18 +50,87 @@ const tempWatchedData: WatchedMovie[] = [
 	},
 ];
 
-
-
 const MovieApp = () => {
-	const [movies, setMovies] = useState<Movie[]>(tempMovieData);
+	const [movies, setMovies] = useState<Movie[]>([]);
 	const [watched, setWatched] = useState<WatchedMovie[]>(tempWatchedData);
+	const [loading, setLoading] = useState<boolean>(false);
+	const [error, setError] = useState<string>('');
+	const [title, setTitle] = useState('');
+
+	const [query, setQuery] = useState('');
+
+	useEffect(() => {
+		console.log('During render');
+	}, [query]);
+
+	useEffect(() => {
+		const FetchMovies = async () => {
+			try {
+				setLoading(true);
+				setError('');
+
+				const res = await fetch(
+					`http://www.omdbapi.com/?i=tt3896198&apikey=8aca24e6&s=${query}`,
+				);
+
+				if (!res.ok)
+					throw new Error('Something went wrong with fetching movies');
+
+				const data = await res.json();
+
+				console.log(data);
+
+				if (data.Response === 'False')
+					throw new Error(`Coudn't find movie ${query}`);
+
+				setMovies(data.Search);
+				setLoading(false);
+				setTitle(query);
+				document.title = title;
+			} catch (error: unknown) {
+				console.log('Error', error);
+				if (error instanceof Error) {
+					setError(error.message);
+				}
+			} finally {
+				setLoading(false);
+			}
+		};
+
+		FetchMovies();
+
+		return () => console.log('CleanUp');
+	}, [query, title]);
 
 	return (
 		<div className='main'>
-			<NavBar numResult={movies.length} />
-			<Content tempMovieData={movies} tempWatchedData={watched} />
+			<NavBar
+				numResult={movies?.length || 0}
+				query={query}
+				onChangeQuery={setQuery}
+			/>
+
+			{movies && (
+				<Content
+					tempMovieData={movies}
+					tempWatchedData={watched}
+					loading={loading}
+					error={error}
+				/>
+			)}
+
+			{!movies && (
+				<Content
+					tempMovieData={[]}
+					tempWatchedData={watched}
+					loading={loading}
+					error={error}
+				/>
+			)}
 		</div>
 	);
 };
 
 export default MovieApp;
+
+/* http://www.omdbapi.com/?i=tt3896198&apikey=8aca24e6 */

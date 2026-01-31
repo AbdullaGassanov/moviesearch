@@ -7,10 +7,32 @@ import type { Movie, WatchedMovie } from '../types.ts';
 
 interface BoxProps {
 	children: React.ReactNode;
+	error?: string;
 }
 
+const ErrorMessage = ({ message }: { message: string }) => {
+	return (
+		<p className='error'>
+			<span>🛑 {message}</span>
+		</p>
+	);
+};
+
+const Loader = () => {
+	return (
+		<>
+			<img className='loading' src='/img/loading.gif' alt='img' />
+		</>
+	);
+};
+
+const handleImgError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+	e.currentTarget.src =
+		'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
+};
+
 const Box = ({ children }: BoxProps) => {
-	const [isShow, seIsShow] = useState<boolean>(false);
+	const [isShow, seIsShow] = useState<boolean>(true);
 
 	const handleShow = () => {
 		seIsShow(!isShow);
@@ -34,20 +56,29 @@ const Box = ({ children }: BoxProps) => {
 	);
 };
 
-{
-	/* <div className='box__content'>
-					<div className='box__list'></div>
-				</div> */
-}
-
-const MovieList = ({ movies }: { movies: Movie[] }) => {
+const MovieList = ({
+	movies,
+	loading,
+	error,
+}: {
+	movies: Movie[];
+	loading: boolean;
+	error: string;
+}) => {
 	return (
 		<ul className='movie-list'>
-			{movies.map((movie) => {
-				return (
+			{loading && <Loader />}
+
+			{!loading &&
+				!error &&
+				movies.map((movie) => (
 					<li className='movie-Item' key={movie.imdbID}>
 						<div>
-							<img src={movie.Poster} alt={movie.Poster} />
+							<img
+								src={movie.Poster}
+								alt={movie.Poster}
+								onError={handleImgError}
+							/>
 						</div>
 
 						<div className='movie-description'>
@@ -55,8 +86,9 @@ const MovieList = ({ movies }: { movies: Movie[] }) => {
 							<p>{movie.Year}</p>
 						</div>
 					</li>
-				);
-			})}
+				))}
+
+			{error && <ErrorMessage message={error} />}
 		</ul>
 	);
 };
@@ -111,13 +143,20 @@ const WatchedList = ({ watched }: { watched: WatchedMovie[] }) => {
 interface ContentProps {
 	tempMovieData: Movie[];
 	tempWatchedData: WatchedMovie[];
+	loading: boolean;
+	error: string;
 }
 
-const Content = ({ tempMovieData, tempWatchedData }: ContentProps) => {
+const Content = ({
+	tempMovieData,
+	tempWatchedData,
+	loading,
+	error,
+}: ContentProps) => {
 	return (
 		<section className='content'>
 			<Box>
-				<MovieList movies={tempMovieData} />
+				<MovieList movies={tempMovieData} loading={loading} error={error} />
 			</Box>
 			<Box>
 				<WatchedSummary watched={tempWatchedData} />

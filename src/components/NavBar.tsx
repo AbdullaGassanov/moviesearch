@@ -1,3 +1,5 @@
+import React from 'react';
+
 const Logo = () => {
 	return (
 		<div className='nav__logo'>
@@ -7,9 +9,21 @@ const Logo = () => {
 	);
 };
 
-const SearchInput = () => {
+interface SearchInpunProps {
+	query: string;
+	onChangeQuery: (value: string) => void;
+}
+
+const SearchInput = ({ query, onChangeQuery }: SearchInpunProps) => {
 	return (
-		<input type='text' placeholder='Search movies...' className='nav__input' />
+		<input
+			type='text'
+			id='query'
+			value={query}
+			onChange={(e) => onChangeQuery(e.target.value)}
+			placeholder='Search movies...'
+			className='nav__input'
+		/>
 	);
 };
 
@@ -21,11 +35,17 @@ const FoundElements = ({ result }: { result: number }) => {
 	);
 };
 
-const NavBar = ({ numResult }: { numResult: number }) => {
+interface NavBarProps {
+	numResult: number;
+	query: string;
+	onChangeQuery: (value: string) => void; // Проверьте написание!
+}
+
+const NavBar = ({ numResult, query, onChangeQuery }: NavBarProps) => {
 	return (
 		<nav className='nav'>
 			<Logo />
-			<SearchInput />
+			<SearchInput query={query} onChangeQuery={onChangeQuery} />
 			<FoundElements result={numResult} />
 		</nav>
 	);
